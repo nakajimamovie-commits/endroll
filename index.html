@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エンドロールBGM候補リスト</title>
+<meta name="description" content="エンドロールBGMの候補曲リスト。YouTubeで試聴でき、1サビとラスサビの目安から再生できます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Shippori+Mincho:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* ===== サビの目安（YouTube動画の中の時間） =====
+   ["1サビ", "ラスサビ"] の順に、"1:05" のように「分:秒」で書いてください。
+   例： musubi: ["1:05", "3:48"],
+   空 "" のところは、ボタンが出ません。 */
+const SABI = {
+  musubi:      ["0:59", "3:30"],  // 結 / wacci
+  kiminotame:  ["1:05", "3:19"],  // 君の為のキミノウタ / 川崎鷹也
+  aikotoba:    ["1:17", "3:28"],  // 愛言葉 / Tani Yuuki
+  lovesong:    ["0:58", "3:37"],  // ラブソング / マルシィ
+  ai:          ["1:09", "4:08"],  // アイ / 秦 基博
+  hitomebore:  ["0:58", "2:46"],  // 一目惚れ / 舟津真翔
+  koidaro:     ["0:58", "3:12"],  // 恋だろ / wacci
+  omoibito:    ["0:44", "3:56"],  // 想い人 / 緑黄色社会
+  fukuwarai:   ["0:52", "3:54"],  // 福笑い / 高橋優
+  hitoride:    ["1:20", "3:40"],  // ひとりで生きていたならば / SUPER BEAVER
+  hakanakunai: ["0:56", "3:35"],  // 儚くない / SUPER BEAVER
+  taiyou:      ["1:14", "3:40"],  // 太陽のような人でありたい / Bigfumi
+  soreoai:     ["1:15", "4:07"]    // それを愛と呼ぶなら / Uru
+};
+</script>
+<style>
+:root{color-scheme:light;--bg:#e6ebef;--paper:#fff;--ink:#22303f;--sub:#46535f;--jade:#2a6355;--line:#d3dce2;--row:#f6f8f9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.stage{min-height:100vh;padding:48px 16px 72px;background:radial-gradient(60% 40% at 15% 10%,#f6e9ee,transparent 70%),radial-gradient(50% 40% at 90% 30%,#dcebe6,transparent 70%),var(--bg)}
+.card{position:relative;max-width:1040px;margin:0 auto;background:var(--paper);padding:56px clamp(18px,5vw,64px) 64px;
+ --s:14px;-webkit-mask:radial-gradient(var(--s) at 50% var(--s),#000 98%,#0000) 50% calc(-1*var(--s))/calc(2*var(--s)) 100% repeat-x,radial-gradient(var(--s) at 50% calc(100% - var(--s)),#000 98%,#0000) 50% calc(100% + var(--s))/calc(2*var(--s)) 100% repeat-x,linear-gradient(#000 0 0) 0 var(--s)/100% calc(100% - 2*var(--s)) no-repeat;
+ mask:radial-gradient(var(--s) at 50% var(--s),#000 98%,#0000) 50% calc(-1*var(--s))/calc(2*var(--s)) 100% repeat-x,radial-gradient(var(--s) at 50% calc(100% - var(--s)),#000 98%,#0000) 50% calc(100% + var(--s))/calc(2*var(--s)) 100% repeat-x,linear-gradient(#000 0 0) 0 var(--s)/100% calc(100% - 2*var(--s)) no-repeat}
+.card::before{content:"";position:absolute;inset:26px clamp(8px,2.5vw,26px);border:1px solid var(--line);pointer-events:none}
+</style>
+</head>
+<body>
+<div class="stage"><div class="card">
+
+<style>
+.top{text-align:center}
+.arch{width:min(230px,60%);margin:0 auto;aspect-ratio:4/5;border-radius:999px 999px 0 0;border:1px solid var(--jade);padding:14px;display:grid}
+.arch>div{border-radius:999px 999px 0 0;background:#eef3f1;display:grid;place-items:center;overflow:hidden}
+.arch svg{width:88%;height:auto;color:var(--jade)}
+.top .script{font-size:clamp(52px,9vw,80px);color:var(--jade);line-height:1;margin-top:-34px;position:relative}
+.top h1{font:600 clamp(30px,4.8vw,42px)/1.2 "Shippori Mincho",serif;letter-spacing:.06em;margin-top:10px}
+.top p{max-width:560px;margin:16px auto 0;color:var(--sub)}
+.how{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:18px;font-size:15px}
+.how span{display:flex;align-items:center;gap:8px}
+.how b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--jade);color:#fff;font-size:13px}
+.for{display:inline-block;margin-top:16px;padding:4px 16px;border-radius:999px;background:#eef6f3;color:var(--jade);font-weight:700}
+</style>
+<header class="top">
+  <div class="arch"><div>
+    <svg viewBox="0 0 240 300" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" role="img" aria-label="線画の花束">
+      <path d="M120 290 C118 230 112 190 96 150"/><path d="M120 290 C124 220 136 180 158 140"/><path d="M120 290 C120 240 121 200 122 120"/>
+      <path d="M104 175 c-22 -6 -34 -22 -36 -40 c18 4 32 18 36 40z"/><path d="M140 185 c20 -10 28 -28 26 -46 c-16 8 -26 26 -26 46z"/>
+      <path d="M116 230 c-26 2 -44 -10 -52 -26 c20 -2 40 8 52 26z"/><path d="M124 245 c24 -4 38 -18 42 -36 c-18 2 -34 16 -42 36z"/>
+      <g transform="translate(122 98)"><circle r="8"/><path d="M0 -8 c-14 -22 14 -22 0 0M8 0 c22 -14 22 14 0 0M0 8 c14 22 -14 22 0 0M-8 0 c-22 14 -22 -14 0 0"/><path d="M6 -6 c18 -16 28 4 6 6M6 6 c16 18 -4 28 -6 6M-6 6 c-18 16 -28 -4 -6 -6M-6 -6 c-16 -18 4 -28 6 -6"/></g>
+      <g transform="translate(92 140)"><circle r="5"/><path d="M0 -5 c-10 -16 10 -16 0 0M5 0 c16 -10 16 10 0 0M0 5 c10 16 -10 16 0 0M-5 0 c-16 10 -16 -10 0 0"/></g>
+      <g transform="translate(162 132)"><circle r="5"/><path d="M0 -5 c-10 -16 10 -16 0 0M5 0 c16 -10 16 10 0 0M0 5 c10 16 -10 16 0 0M-5 0 c-16 10 -16 -10 0 0"/></g>
+      <g fill="currentColor" stroke="none" opacity=".7"><circle cx="70" cy="110" r="2"/><circle cx="178" cy="96" r="2"/><circle cx="60" cy="160" r="1.6"/><circle cx="186" cy="170" r="1.6"/><circle cx="140" cy="60" r="1.6"/></g>
+      <path d="M100 262 c8 6 32 6 40 0"/><path d="M104 268 l-8 22 M136 268 l8 22"/>
+    </svg>
+  </div></div>
+  <div class="script">Ending Roll</div>
+  <h1>エンドロール BGM</h1>
+  <div class="for" id="for" hidden></div>
+  <p>おふたりの一日の締めくくりにふさわしい曲を集めました。</p>
+  <div class="how">
+    <span><b>1</b>動画で試聴</span>
+    <span><b>2</b>1サビ・ラスサビから聴く</span>
+  </div>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:34px 0 8px}
+.bar button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
+.bar button[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:#fff}
+</style>
+<div class="bar" id="tabs"></div>
+
+<style>
+.cat{margin-top:40px}
+.cat-h{text-align:center}
+.cat-h .script{font-size:clamp(38px,6vw,52px);color:var(--jade);line-height:1}
+.cat-h h2{font:600 24px/1.3 "Shippori Mincho",serif;letter-spacing:.08em;margin-top:4px}
+.cat-h p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.song{display:flex;flex-direction:column;background:var(--row);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.song.best{border:2px solid var(--jade)}
+.vid{position:relative;aspect-ratio:16/9;background:#1b232c;display:block;width:100%}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sabis{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:#eef6f3;border-bottom:1px solid var(--line)}
+.sabis .lb{flex-basis:100%;font-size:13px;font-weight:700;color:var(--jade)}
+.sabi{flex:1 1 0;justify-content:center;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:999px;border:1px solid var(--jade);background:#fff;color:var(--ink)}
+.sabi .sb{font-size:13px;font-weight:700;color:var(--jade);white-space:nowrap}
+.sabi .tm{font:700 18px/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.sabi .pi{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--jade);color:#fff}
+.sabi .pi svg{width:10px;height:10px;margin-left:2px}
+.sabi:hover{background:#e2f0eb}
+.body{padding:14px 16px 16px}
+.no{font:600 18px "Cormorant Garamond",serif;color:var(--jade)}
+.song h3{font:700 20px/1.4 "Zen Kaku Gothic New",sans-serif}
+.song .a{font-weight:500}
+.seal{display:inline-block;vertical-align:3px;margin-inline-start:8px;background:var(--jade);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px}
+.m{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:14px;font-weight:500}
+.m span{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 10px}
+.yt{display:inline-block;margin-top:10px;font-size:13px;color:var(--sub)}
+</style>
+<main id="main"></main>
+
+<style>
+.end{text-align:center;margin-top:56px}
+.end .script{font-size:clamp(40px,7vw,58px);color:var(--jade);line-height:1}
+.end p{margin:8px 0 0;font-size:14px;color:var(--sub)}
+</style>
+<footer class="end">
+  <div class="script">with love</div>
+  <p>曲の長さは配信音源の目安です</p>
+</footer>
+
+</div></div>
+
+<script>
+{
+const cats=[
+ {id:"vow",en:"Promise",name:"誓い・結婚",desc:"ふたりのこれからを歌う、エンドロールの王道",songs:[
+  {id:"musubi",t:"結",a:"wacci",y:2019,len:"4:56",v:"ydxx-DC_uOs",best:true},
+  {id:"kiminotame",t:"君の為のキミノウタ",a:"川崎鷹也",y:2018,len:"5:13",v:"LzrggSLbe_M"},
+  {id:"aikotoba",t:"愛言葉",a:"Tani Yuuki",y:2021,len:"4:46",v:"VGMsTaGAQ3g"},
+  {id:"lovesong",t:"ラブソング",a:"マルシィ",y:2023,len:"4:16",v:"gNieKej1GAM"},
+  {id:"ai",t:"アイ",a:"秦 基博",y:2010,len:"5:34",v:"9WoCR4B_qNo"}
+ ]},
+ {id:"love",en:"Sweet Love",name:"恋・出会い",desc:"甘く爽やかに、明るく締めくくりたいときに",songs:[
+  {id:"hitomebore",t:"一目惚れ",a:"舟津真翔",y:2024,len:"3:21",v:"su5HnbYnY1o"},
+  {id:"koidaro",t:"恋だろ",a:"wacci",y:2022,len:"4:43",v:"B4cbjIMz6DY"},
+  {id:"omoibito",t:"想い人",a:"緑黄色社会",y:2019,len:"4:31",v:"DpSqbVNsezA"}
+ ]},
+ {id:"life",en:"Gratitude",name:"人生・絆・感謝",desc:"ご家族やご友人への想いも込めたいときに",songs:[
+  {id:"fukuwarai",t:"福笑い",a:"高橋優",y:2011,len:"5:28",v:"AJK-BWOXwW0"},
+  {id:"hitoride",t:"ひとりで生きていたならば",a:"SUPER BEAVER",y:2020,len:"4:58",v:"mipJGUpG1xI"},
+  {id:"hakanakunai",t:"儚くない",a:"SUPER BEAVER",y:2023,len:"5:08",v:"iv_PLeow4Pk"},
+  {id:"taiyou",t:"太陽のような人でありたい",a:"Bigfumi",y:2023,len:"4:51",v:"0gPmaOSrTjg"},
+  {id:"soreoai",t:"それを愛と呼ぶなら",a:"Uru",y:2022,len:"4:54",v:"zPR-LcqWZJU"}
+ ]}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* URLに ?name=田中 を付けると、上部に「田中 様」と出ます */
+const NAME=new URLSearchParams(location.search).get("name");
+if(NAME){$("for").textContent=NAME.slice(0,30)+" 様";$("for").hidden=false}
+
+const play='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z" fill="currentColor"/></svg>';
+function sabiSec(id,i){
+  const v=(typeof SABI!=="undefined"&&SABI[id]&&SABI[id][i])||"";
+  const m=/^\s*(\d{1,2}):([0-5]\d)\s*$/.exec(v);
+  return m?(+m[1])*60+(+m[2]):null;
+}
+const SABI_LABEL=["1サビ","ラスサビ"];
+function sabiRow(id){
+  const b=[0,1].filter(i=>sabiSec(id,i)!=null).map(i=>`<button class="sabi" data-sabi="${id}" data-i="${i}" aria-label="${SABI_LABEL[i]}（${esc(SABI[id][i])}）から再生"><span class="sb">${SABI_LABEL[i]}</span><span class="tm">${esc(SABI[id][i])}</span><span class="pi">${play}</span></button>`).join("");
+  return b?`<div class="sabis"><span class="lb">サビの目安</span>${b}</div>`:"";
+}
+function ytCmd(f,func,args){
+  f.contentWindow?.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*");
+}
+let filter="all";
+const num={};let n=0;cats.forEach(c=>c.songs.forEach(s=>num[s.id]=++n));
+
+function card(s){return`
+ <article class="song${s.best?" best":""}" data-id="${s.id}">
+  <div class="vid"><iframe id="yt-${s.id}" src="https://www.youtube-nocookie.com/embed/${s.v}?enablejsapi=1&rel=0&playsinline=1" title="${esc(s.t)} / ${esc(s.a)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  ${sabiRow(s.id)}
+  <div class="body">
+   <div class="no">No.${String(num[s.id]).padStart(2,"0")}</div>
+   <h3>${esc(s.t)}${s.best?'<span class="seal">★ 一推し</span>':''}</h3>
+   <div class="a">${esc(s.a)}</div>
+   <div class="m"><span>長さ ${s.len}</span><span>${s.y}年</span></div>
+   <a class="yt" href="https://www.youtube.com/watch?v=${s.v}" target="_blank" rel="noopener">YouTubeで開く ↗</a>
+  </div>
+ </article>`}
+
+function render(){
+  $("tabs").innerHTML=[{id:"all",name:"すべて"},...cats].map(c=>`<button data-f="${c.id}" aria-pressed="${filter===c.id}">${esc(c.name)}</button>`).join("");
+  $("main").innerHTML=cats.filter(c=>filter==="all"||c.id===filter).map(c=>`
+   <section class="cat"><div class="cat-h"><div class="script">${esc(c.en)}</div><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p></div>
+   <div class="list">${c.songs.map(card).join("")}</div></section>`).join("");
+}
+
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-f]");
+  if(f){filter=f.dataset.f;render();return}
+  const sb=e.target.closest("[data-sabi]");
+  if(sb){
+    const id=sb.dataset.sabi, sec=sabiSec(id,+sb.dataset.i), fr=$("yt-"+id);
+    if(fr&&sec!=null){
+      document.querySelectorAll(".vid iframe").forEach(o=>{if(o!==fr)ytCmd(o,"pauseVideo")});
+      ytCmd(fr,"seekTo",[sec,true]);ytCmd(fr,"playVideo");
+    }
+  }
+});
+
+render();
+}
+</script>
+</body>
+</html>
