@@ -129,6 +129,17 @@ button{font:inherit;cursor:pointer}
 @media(max-width:760px){.pick .feat{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.pick{padding:22px 8px 24px}.pick .feat .sabis{padding:10px}.pick .info{padding:18px}}
 </style>
+<style>
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:34px 0 0}
+[hidden]{display:none!important}
+.lists a{display:flex;flex-direction:column;justify-content:center;text-align:center;text-decoration:none;min-height:64px;padding:8px 14px;border-radius:14px;border:2px solid var(--jade);background:#fff;color:var(--jade);font-weight:700;font-size:16px;line-height:1.35}
+.lists a small{display:block;font-size:12px;font-weight:500}
+.lists a[aria-current=page]{background:var(--jade);color:#fff}
+</style>
+<nav class="lists" id="lists" aria-label="リストの切り替え">
+  <a data-l="new" href="classic.html">今回のリスト<small>少し前のアーティスト</small></a>
+  <a data-l="prev" href="./">前回のリスト<small>最近の曲・一推し</small></a>
+</nav>
 <section class="pick" id="pick" aria-label="一推しの曲"></section>
 
 <div class="bar" id="tabs"></div>
@@ -179,25 +190,25 @@ button{font:inherit;cursor:pointer}
 <script>
 {
 const cats=[
- {id:"vow",en:"Promise",name:"誓い・結婚",desc:"ふたりのこれからを歌う、エンドロールの王道",songs:[
+ {id:"vow",list:"prev",en:"Promise",name:"誓い・結婚",desc:"ふたりのこれからを歌う、エンドロールの王道",songs:[
   {id:"musubi",t:"結",a:"wacci",y:2019,len:"4:56",v:"ydxx-DC_uOs",best:true},
   {id:"kiminotame",t:"君の為のキミノウタ",a:"川崎鷹也",y:2018,len:"5:13",v:"LzrggSLbe_M"},
   {id:"aikotoba",t:"愛言葉",a:"Tani Yuuki",y:2021,len:"4:46",v:"VGMsTaGAQ3g"},
   {id:"lovesong",t:"ラブソング",a:"マルシィ",y:2023,len:"4:16",v:"gNieKej1GAM"},
   {id:"ai",t:"アイ",a:"秦 基博",y:2010,len:"5:34",v:"9WoCR4B_qNo"}
  ]},
- {id:"love",en:"Sweet Love",name:"恋・出会い",desc:"甘く爽やかに、明るく締めくくりたいときに",songs:[
+ {id:"love",list:"prev",en:"Sweet Love",name:"恋・出会い",desc:"甘く爽やかに、明るく締めくくりたいときに",songs:[
   {id:"koidaro",t:"恋だろ",a:"wacci",y:2022,len:"4:43",v:"B4cbjIMz6DY"},
   {id:"omoibito",t:"想い人",a:"緑黄色社会",y:2019,len:"4:31",v:"DpSqbVNsezA"}
  ]},
- {id:"life",en:"Gratitude",name:"人生・絆・感謝",desc:"ご家族やご友人への想いも込めたいときに",songs:[
+ {id:"life",list:"prev",en:"Gratitude",name:"人生・絆・感謝",desc:"ご家族やご友人への想いも込めたいときに",songs:[
   {id:"fukuwarai",t:"福笑い",a:"高橋優",y:2011,len:"5:28",v:"AJK-BWOXwW0"},
   {id:"hitoride",t:"ひとりで生きていたならば",a:"SUPER BEAVER",y:2020,len:"4:58",v:"mipJGUpG1xI"},
   {id:"hakanakunai",t:"儚くない",a:"SUPER BEAVER",y:2023,len:"5:08",v:"iv_PLeow4Pk"},
   {id:"taiyou",t:"太陽のような人でありたい",a:"Bigfumi",y:2023,len:"4:51",v:"0gPmaOSrTjg"},
   {id:"soreoai",t:"それを愛と呼ぶなら",a:"Uru",y:2022,len:"4:54",v:"zPR-LcqWZJU"}
  ]},
- {id:"classic",en:"Classic",name:"少し懐かしい名曲",desc:"世代を問わず愛される、少し前の名曲",songs:[
+ {id:"classic",list:"new",en:"Classic",name:"少し懐かしい名曲",desc:"世代を問わず愛される、少し前の名曲",songs:[
   {id:"ocean",t:"OCEAN",a:"B'z",y:2005,len:"5:25",v:"7GkOtwds3P0",note:"公式動画は約2分の短縮版です"},
   {id:"sign",t:"Sign",a:"Mr.Children",y:2004,len:"5:22",v:"4wuWJ7GAc2s"},
   {id:"mahou",t:"魔法のコトバ",a:"スピッツ",y:2006,len:"4:06",v:"gPTFyx2R46w"},
@@ -228,7 +239,9 @@ function ytCmd(f,func,args){
   f.contentWindow?.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*");
 }
 let filter="all";
-const num={};let n=0;cats.forEach(c=>c.songs.forEach(s=>{if(!s.best)num[s.id]=++n}));
+const num={};["prev","new"].forEach(l=>{let n=0;cats.filter(c=>c.list===l).forEach(c=>c.songs.forEach(s=>{if(!s.best)num[s.id]=++n}))});
+const list=document.body.dataset.list==="new"?"new":"prev";
+if(NAME)document.querySelectorAll("[data-l]").forEach(a=>a.href+="?name="+encodeURIComponent(NAME));
 const picks=cats.flatMap(c=>c.songs.filter(s=>s.best));
 
 function card(s){return`
@@ -261,8 +274,13 @@ function renderPick(){
    </article>`).join("");
 }
 function render(){
-  $("tabs").innerHTML=[{id:"all",name:"すべて"},...cats].map(c=>`<button data-f="${c.id}" aria-pressed="${filter===c.id}">${esc(c.name)}</button>`).join("");
-  $("main").innerHTML=cats.filter(c=>filter==="all"||c.id===filter).map(c=>`
+  const cs=cats.filter(c=>c.list===list);
+  document.querySelectorAll("[data-l]").forEach(a=>{if(a.dataset.l===list)a.setAttribute("aria-current","page")});
+  $("pick").hidden=list!=="prev";
+  $("tabs").hidden=list!=="prev"||cs.length<2;
+  if(!cs.some(c=>c.id===filter))filter="all";
+  $("tabs").innerHTML=[{id:"all",name:"すべて"},...cs].map(c=>`<button data-f="${c.id}" aria-pressed="${filter===c.id}">${esc(c.name)}</button>`).join("");
+  $("main").innerHTML=cs.filter(c=>filter==="all"||c.id===filter).map(c=>`
    <section class="cat"><div class="cat-h"><div class="script">${esc(c.en)}</div><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p></div>
    <div class="list">${c.songs.filter(s=>!s.best).map(card).join("")}</div></section>`).join("");
 }
