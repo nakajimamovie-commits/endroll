@@ -134,12 +134,14 @@ button{font:inherit;cursor:pointer}
 [hidden]{display:none!important}
 .lists a{display:flex;flex-direction:column;justify-content:center;text-align:center;text-decoration:none;min-height:64px;padding:8px 14px;border-radius:14px;border:2px solid var(--jade);background:#fff;color:var(--jade);font-weight:700;font-size:16px;line-height:1.35}
 .lists a small{display:block;font-size:12px;font-weight:500}
+.removed{margin:16px auto 0;max-width:720px;padding:12px 16px;border-radius:12px;background:#fff8ec;border:1px solid #e3c79b;color:var(--ink);font-size:14px;line-height:1.7}
 .lists a[aria-current=page]{background:var(--jade);color:#fff}
 </style>
 <nav class="lists" id="lists" aria-label="リストの切り替え">
   <a data-l="new" href="classic.html">今回のリスト<small>少し前のアーティスト</small></a>
   <a data-l="prev" href="./">前回のリスト<small>最近の曲・一推し</small></a>
 </nav>
+<p class="removed" id="removed">※前回ご案内した「一目惚れ」（舟津真翔）は、ISUMに登録がなくエンドロールでは使えないため、リストから外しました。</p>
 <section class="pick" id="pick" aria-label="一推しの曲"></section>
 
 <div class="bar" id="tabs"></div>
@@ -277,6 +279,7 @@ function render(){
   const cs=cats.filter(c=>c.list===list);
   document.querySelectorAll("[data-l]").forEach(a=>{if(a.dataset.l===list)a.setAttribute("aria-current","page")});
   $("pick").hidden=list!=="prev";
+  $("removed").hidden=list!=="prev";
   $("tabs").hidden=list!=="prev"||cs.length<2;
   if(!cs.some(c=>c.id===filter))filter="all";
   $("tabs").innerHTML=[{id:"all",name:"すべて"},...cs].map(c=>`<button data-f="${c.id}" aria-pressed="${filter===c.id}">${esc(c.name)}</button>`).join("");
